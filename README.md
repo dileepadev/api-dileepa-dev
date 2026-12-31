@@ -153,7 +153,7 @@ So the banner the application prints immediately below it is the one to read:
 
 ```text
 ──────────────────────────────────────────────────────────────────
-  api.dileepa.dev 2.1.0
+  api.dileepa.dev 2.1.1
 
   Environment  development
   Database     cluster0.example.mongodb.net/development
@@ -462,7 +462,7 @@ Verified against the live domain:
 | Check | Result |
 | --- | --- |
 | `GET /health` | `{"status":"ok","checks":{"database":"up"}}` |
-| `GET /version` | `2.1.0`, `production`, `fastapi` |
+| `GET /version` | `2.1.1`, `production`, `fastapi` |
 | Security headers | All eight present |
 | `/docs`, `/api-json`, `/openapi.json`, `/redoc` | `404` — unregistered in production |
 | CORS | An unlisted origin receives no `Access-Control-Allow-Origin` |

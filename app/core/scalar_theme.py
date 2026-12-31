@@ -8,10 +8,9 @@ file is one of the places the change has to be pushed.
 
 Two brand rules shape what follows, and neither is a preference:
 
-1. **Emerald is the only accent**, and which emerald depends on the surface.
-   Emerald Deep on Carbon and Emerald Bright on Paper are both named in the
-   brand guide as failures, so the accent is declared twice — once per theme —
-   rather than once globally.
+1. **The accent is the text colour.** Brand v2.1.0 has no hue, so the accent is
+   Ink 100 on Carbon and Paper 900 on Paper, declared once per theme. Contrast
+   and weight carry the emphasis; colour only ever reports a state.
 2. **Manrope for UI, JetBrains Mono for code**, weights 400/500/700 only.
    Scalar's own defaults are Inter and JetBrains Mono, so `with_default_fonts`
    is turned off where this is used and the faces are loaded here instead.
@@ -44,8 +43,6 @@ BRAND_CSS = f"""
 /* Raw palette — the token sheet's values, not re-picked. Components below
    reference the semantic names, never these. */
 :root {{
-  --brand-emerald-deep: #087f5b;
-  --brand-emerald-bright: #23b888;
   --brand-ink-900: #050505;
   --brand-ink-800: #0d0d0d;
   --brand-ink-700: #141414;
@@ -53,12 +50,14 @@ BRAND_CSS = f"""
   --brand-ink-500: #2e2e2e;
   --brand-ink-400: #8d8d8d;
   --brand-ink-100: #f1f1f1;
+  --brand-ink-body: #a8a8a8;
   --brand-paper-0: #ffffff;
   --brand-paper-50: #f7f7f7;
   --brand-paper-200: #e3e3e3;
   --brand-paper-300: #d2d2d2;
   --brand-paper-400: #6a6a6a;
   --brand-paper-900: #131313;
+  --brand-paper-body: #4f4f4f;
 
   --scalar-font: "Manrope", system-ui, -apple-system, sans-serif;
   --scalar-font-code: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
@@ -74,18 +73,17 @@ BRAND_CSS = f"""
   --scalar-regular: 400;
 }}
 
-/* Dark — the foundation. Emerald Bright, which is the only emerald that may
-   sit on Carbon (8.0:1). */
+/* Dark — the foundation. The accent is Ink 100 (18.0:1 on Carbon). */
 .dark-mode {{
   --scalar-color-1: var(--brand-ink-100);
-  --scalar-color-2: var(--brand-ink-400);
+  --scalar-color-2: var(--brand-ink-body);
   --scalar-color-3: var(--brand-ink-400);
-  --scalar-color-accent: var(--brand-emerald-bright);
+  --scalar-color-accent: var(--brand-ink-100);
   --scalar-background-1: var(--brand-ink-900);
   --scalar-background-2: var(--brand-ink-800);
   --scalar-background-3: var(--brand-ink-700);
   --scalar-background-accent: color-mix(
-    in srgb, var(--brand-emerald-bright) 16%, transparent
+    in srgb, var(--brand-ink-100) 16%, transparent
   );
   --scalar-border-color: var(--brand-ink-600);
 
@@ -96,23 +94,23 @@ BRAND_CSS = f"""
   --scalar-sidebar-item-hover-background: var(--brand-ink-700);
   --scalar-sidebar-item-hover-color: var(--brand-ink-100);
   --scalar-sidebar-item-active-background: var(--brand-ink-700);
-  --scalar-sidebar-color-active: var(--brand-emerald-bright);
+  --scalar-sidebar-color-active: var(--brand-ink-100);
   --scalar-sidebar-search-background: var(--brand-ink-700);
   --scalar-sidebar-search-border-color: var(--brand-ink-500);
   --scalar-sidebar-search-color: var(--brand-ink-400);
 }}
 
-/* Light — Emerald Deep, the only emerald permitted on Paper (4.7:1). */
+/* Light. The accent is Paper 900 (17.3:1 on Paper). */
 .light-mode {{
   --scalar-color-1: var(--brand-paper-900);
-  --scalar-color-2: var(--brand-paper-400);
+  --scalar-color-2: var(--brand-paper-body);
   --scalar-color-3: var(--brand-paper-400);
-  --scalar-color-accent: var(--brand-emerald-deep);
+  --scalar-color-accent: var(--brand-paper-900);
   --scalar-background-1: var(--brand-paper-50);
   --scalar-background-2: var(--brand-paper-0);
   --scalar-background-3: var(--brand-paper-200);
   --scalar-background-accent: color-mix(
-    in srgb, var(--brand-emerald-deep) 12%, transparent
+    in srgb, var(--brand-paper-900) 12%, transparent
   );
   --scalar-border-color: var(--brand-paper-200);
 
@@ -123,17 +121,15 @@ BRAND_CSS = f"""
   --scalar-sidebar-item-hover-background: var(--brand-paper-50);
   --scalar-sidebar-item-hover-color: var(--brand-paper-900);
   --scalar-sidebar-item-active-background: var(--brand-paper-200);
-  --scalar-sidebar-color-active: var(--brand-emerald-deep);
+  --scalar-sidebar-color-active: var(--brand-paper-900);
   --scalar-sidebar-search-background: var(--brand-paper-50);
   --scalar-sidebar-search-border-color: var(--brand-paper-300);
   --scalar-sidebar-search-color: var(--brand-paper-400);
 }}
 
-/* The lockup's rule: the wordmark stays neutral and only the "/." is emerald.
-   The reference's title is the service name, so it gets the same treatment
-   rather than being tinted whole. */
+/* Headings are medium weight, like every heading in brand v2.1.0. */
 .scalar-api-reference h1.section-header {{
   letter-spacing: -0.02em;
-  font-weight: 700;
+  font-weight: 500;
 }}
 """

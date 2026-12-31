@@ -13,6 +13,18 @@ Changes are organized into the following categories:
 
 Unreleased changes go here.
 
+## [v2.1.1] - 2026-12-31
+
+> [!NOTE]
+> The API reference moves to the monochrome brand. No route or response changes, and production does
+> not serve the reference. See
+> [issue #32](https://github.com/dileepadev/api-dileepa-dev/issues/32).
+
+### Fixed
+
+- The `/docs` theme uses the v2.1.0 brand: the accent is the text colour in both themes, headings are
+  medium weight, and running text has its own contrast step. It still used the emerald accent.
+
 ## [v2.1.0] - 2026-11-03
 
 > [!NOTE]
@@ -463,6 +475,7 @@ with `deprecated: true`.
 <!-- v0.0.1 -->
 
 [Unreleased]: https://github.com/dileepadev/api-dileepa-dev/branches
+[v2.1.1]: https://github.com/dileepadev/api-dileepa-dev/releases/tag/v2.1.1
 [v2.1.0]: https://github.com/dileepadev/api-dileepa-dev/releases/tag/v2.1.0
 [v2.0.0]: https://github.com/dileepadev/api-dileepa-dev/releases/tag/v2.0.0
 [v1.2.1]: https://github.com/dileepadev/api-dileepa-dev/releases/tag/v1.2.1
