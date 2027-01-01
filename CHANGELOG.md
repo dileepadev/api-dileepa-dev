@@ -13,6 +13,22 @@ Changes are organized into the following categories:
 
 - Changes for the next release are available in development branches.
 
+## [v2.1.2] - 2027-01-01
+
+> [!NOTE]
+> A security update. No route or response changes, and existing sessions stay valid. See
+> [issue #34](https://github.com/dileepadev/api-dileepa-dev/issues/34).
+
+### Changed - v2.1.2
+
+- PyMongo 4.17.0 → 4.20.3. It needs MongoDB 4.4 or later.
+
+### Fixed - v2.1.2
+
+- Security advisories in five locked packages: PyJWT 2.13.0 → 2.15.1, PyMongo 4.17.0 → 4.20.3,
+  urllib3 2.7.0 → 2.8.1, dnspython 2.8.0 → 2.9.2 and certifi 2026.7.22 → 2026.11.20.
+- The checklist links in the pull request template open from a pull request.
+
 ## [v2.1.1] - 2026-12-31
 
 > [!NOTE]

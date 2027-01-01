@@ -1,6 +1,6 @@
 [project]
 name = "api-dileepa-dev"
-version = "2.1.1"
+version = "2.1.2"
 description = "This API provides access to Dileepa Bandara's personal and other related data."
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
